@@ -100,6 +100,11 @@ address `https://[username].github.io/climbing/`, name your repository
    allowed redirect URL to your dashboard address, for example
    `https://[username].github.io/climbing/`.
 
+The checked-in `assets/apple-touch-icon.png` is used as the browser favicon and
+the iPhone/iPad Home Screen icon. Forks inherit it automatically. To use a
+different icon, replace that PNG in your fork and redeploy; if iOS still shows
+the old icon, remove the Home Screen shortcut and add it again.
+
 ### Local development with Live Server in VS Code
 
 1. In `assets/config.local.js`, replace the placeholders with your Supabase
