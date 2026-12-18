@@ -1461,14 +1461,15 @@ function renderTable() {
       config.supabasePublishableKey
     );
 
+    $("#about-button").addEventListener("click", () =>
+      $("#about-dialog").showModal()
+    );
+    $("#close-about-dialog").addEventListener("click", () =>
+      $("#about-dialog").close()
+    );
+
     if (readOnly) {
       /* The public dashboard accesses public_sends and does not require login. */
-      $("#about-button").addEventListener("click", () =>
-        $("#about-dialog").showModal()
-      );
-      $("#close-about-dialog").addEventListener("click", () =>
-        $("#about-dialog").close()
-      );
       await showApp();
     } else {
       /* The admin page checks whether a Supabase session already exists. */

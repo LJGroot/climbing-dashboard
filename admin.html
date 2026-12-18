@@ -58,7 +58,17 @@
       <!-- Dashboard title, account greeting, and sign-out control. -->
       <div class="title-row">
         <div>
-          <h1>Climbing progression</h1>
+          <div class="dashboard-title">
+            <h1>Climbing progression</h1>
+            <button
+              id="about-button"
+              class="about-button"
+              type="button"
+              aria-label="About this dashboard"
+              aria-haspopup="dialog"
+              aria-controls="about-dialog"
+            >i</button>
+          </div>
           <p id="welcome"></p>
         </div>
         <button id="sign-out" class="secondary">Sign out</button>
@@ -235,6 +245,89 @@
 
     </section>
   </main>
+
+  <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-head">
+      <h2 id="about-title">About this dashboard</h2>
+      <button id="close-about-dialog" class="icon" type="button" aria-label="Close">×</button>
+    </div>
+
+    <section>
+      <h3>Dashboard overview</h3>
+      <p>
+        Log your climbs and follow your progression over time, with a focus
+        on performance in harder grades. Your data is stored in
+        <strong>Supabase</strong>; the dashboard is built with HTML, CSS, and
+        JavaScript.
+      </p>
+
+      <h4>Dashboard features</h4>
+      <p>
+        <strong>Summary tiles</strong> show sends from the last 180 days,
+        current level, average active-project grade, hardest recent send,
+        yearly-goal progress, and lifetime sends graded 7a or harder.
+      </p>
+      <ul>
+        <li><strong>Progression chart:</strong> compares send scores with the average grade of active projects.</li>
+        <li><strong>Valid-sends chart:</strong> shows currently valid sends by grade.</li>
+        <li><strong>Search and filters:</strong> help you explore climbs in the send log.</li>
+        <li><strong>Grade pyramid:</strong> follows the current search and filters. Active projects appear as grey, crosshatched segments alongside sends; selecting a year shows sends only.</li>
+      </ul>
+
+      <h4>Projects</h4>
+      <p>
+        The project log lists active routes you are working on. Projects are
+        <strong>separate from sends</strong> and do not affect your send-based
+        score.
+      </p>
+      <p>
+        For setup, data, and feature details, see the
+        <a href="https://github.com/LJGroot/climbing-dashboard" target="_blank" rel="noopener noreferrer">full README in the original GitHub repository</a>.
+      </p>
+    </section>
+
+    <section>
+      <h3>How scoring works</h3>
+      <p>
+        French grades from <strong>5a to 9c+</strong> are ordered in six
+        steps per number grade. The base score starts at <strong>500 for
+        5a</strong> and rises by <strong>100 ÷ 6 (about 16.67)</strong> per
+        step.
+      </p>
+      <h4>Bonuses</h4>
+      <ul>
+        <li><strong>Ascent type:</strong> redpoint (RP) +0, flash (FL) +5, on-sight (OS) +10.</li>
+        <li><strong>Climbing style:</strong> lead (LD) adds 5 points; top-rope (TR) adds none.</li>
+        <li><strong>Maximum bonus:</strong> 15 points, which is less than one grade step.</li>
+      </ul>
+      <p>
+        <em>Example:</em> a 7b TR scores about 733.3 for RP, 738.3 for FL,
+        or 743.3 for OS. Leading adds 5 points to each score.
+      </p>
+
+      <h4>Current level and progression</h4>
+      <p>
+        Your <strong>current level</strong> is the average score of your 10
+        highest-scoring valid sends. If you have fewer than 10, empty places
+        count as <strong>5a (500)</strong> to penalize inactivity. The
+        progression chart also shows the five highest-scoring valid FL and OS
+        sends, using the same baseline for empty places.
+      </p>
+      <h4>Project grades and history</h4>
+      <p>
+        <strong>Average projecting grade</strong> is the arithmetic mean of
+        the base scores for active project grades. It has no ascent-type or
+        lead-style bonus and does not affect your send-based current level.
+      </p>
+      <p>
+        The progression chart's project line uses dated snapshots of active
+        projects. Existing active projects are backfilled from their recorded
+        start dates using their current grades; previously abandoned or
+        promoted projects are excluded. Later grade edits apply
+        <em>retroactively</em> from the project's start date.
+      </p>
+    </section>
+  </dialog>
 
   <dialog id="send-log-info-dialog" class="about-dialog" aria-labelledby="send-log-info-title">
     <div class="dialog-head">
