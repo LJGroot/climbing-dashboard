@@ -238,6 +238,10 @@ button.danger:hover { background: #7e1d1a; }
   color: #d7e9e5;
 }
 
+.kpis #hard-send-count-threshold-label {
+  display: inline;
+}
+
 .kpis .hard-send-threshold {
   display: grid;
   gap: 4px;
