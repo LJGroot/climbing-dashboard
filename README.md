@@ -13,7 +13,7 @@ Original GitHub repository: [LJGroot/climbing-dashboard](https://github.com/LJGr
 - Sign-in screen using Supabase Auth.
 - Show the GitHub repository owner in the dashboard title.
 - Private cloud database.
-- Add and edit sends.
+- Add and edit sends (when logged in).
 - Record whether each send was indoors or outdoors.
 - Delete sends from the admin edit form after confirmation.
 - CSV import.
@@ -72,10 +72,10 @@ Do not connect a fork to another user's Supabase project.
 
 ### 1. Create your repository
 
-Use the **Fork** button (not **Use this template**) to retain an upstream
+Use the **Fork** button to retain an upstream
 connection for syncing future updates. To use the standard project-page
-address `https://[username].github.io/climbing/`, name your repository
-`climbing`. In **Settings → Pages**, set the build and deployment source to
+address `https://[username].github.io/climbing-dashboard/`, name your repository
+`climbing-dashboard`. In **Settings → Pages**, set the build and deployment source to
 **GitHub Actions**. The included workflow deploys on pushes to `main`.
 
 ### 2. Create and configure Supabase
