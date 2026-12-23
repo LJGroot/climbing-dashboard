@@ -238,6 +238,19 @@ button.danger:hover { background: #7e1d1a; }
   color: #d7e9e5;
 }
 
+.kpis .hard-send-threshold {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  color: #d7e9e5;
+  font-weight: 400;
+}
+
+.kpis .hard-send-threshold select {
+  width: auto;
+  padding: 4px 8px;
+}
+
 .kpis strong {
   display: block;
   margin: 6px 0;

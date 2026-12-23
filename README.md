@@ -141,7 +141,11 @@ the public dashboard that should remain private.
 
 ## Note on hard-send counts and grade pyramids
 
-The dashboard counts routes graded 7a or harder as hard sends. This threshold is used for the hard-send dashboard tiles and can be changed in `app.js`. Update the corresponding `article` elements in both `index.html` and `admin.html` if you change the threshold.
+After signing in, choose the hard-send threshold in the admin page's
+Hard-send threshold selector. It controls the all-time hard-send count and the
+yearly goal progress; sends at the selected grade or harder are counted. The
+default is 7a. The selection is saved in the current browser and reflected on
+the public dashboard in that browser.
 
 The grade pyramid above the send log reflects the current search and filters.
 Active projects appear as grey crosshatched segments in the same bars as sends,

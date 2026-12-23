@@ -31,6 +31,14 @@
     "8a", "8a+", "8b", "8b+", "8c", "8c+",
     "9a", "9a+", "9b", "9b+", "9c", "9c+",
   ];
+  const DEFAULT_HARD_SEND_THRESHOLD = "7a";
+  const HARD_SEND_THRESHOLD_STORAGE_KEY = "climbing-hard-send-threshold";
+  const savedHardSendThreshold = localStorage.getItem(
+    HARD_SEND_THRESHOLD_STORAGE_KEY
+  );
+  let hardSendThreshold = grades.includes(savedHardSendThreshold)
+    ? savedHardSendThreshold
+    : DEFAULT_HARD_SEND_THRESHOLD;
 
   /* Pagination size and the score-window sizes used by the progression metrics. */
   const TABLE_PAGE_SIZE = 30;
@@ -410,15 +418,17 @@
     /* Since topTen is score-descending, its first entry is the hardest valid send. */
     const hardest = topTen[0];
 
-    /* Count all 7a-and-harder sends, including expired sends. */
+    const hardSendThresholdIndex = grades.indexOf(hardSendThreshold);
+
+    /* Count all sends at or above the selected grade, including expired sends. */
     const hardSendCount = sends.filter(send =>
-      grades.indexOf(send.grade) >= grades.indexOf("7a")
+      grades.indexOf(send.grade) >= hardSendThresholdIndex
     ).length;
 
-    /* Count 7a-and-harder sends recorded in the current calendar year. */
+    /* Count sends at or above the selected grade in the current calendar year. */
     const goalCount = sends.filter(send =>
       send.sent_on.startsWith(`${currentYear}-`) &&
-      grades.indexOf(send.grade) >= grades.indexOf("7a")
+      grades.indexOf(send.grade) >= hardSendThresholdIndex
     ).length;
 
     /* Update text in the summary-card elements. Goal count is also set here*/
@@ -433,6 +443,11 @@
       ? `${hardest.route || "Unnamed route"} · ${hardest.gym_crag}`
       : "";
     $("#hard-send-count").textContent = hardSendCount;
+    $("#hard-send-threshold-label").textContent = hardSendThreshold;
+    const hardSendCountThresholdLabel = $("#hard-send-count-threshold-label");
+    if (hardSendCountThresholdLabel) {
+      hardSendCountThresholdLabel.textContent = hardSendThreshold;
+    }
     $("#goal-year").textContent = `${currentYear} Goal Progress`;
     $("#goal-progress").textContent = `${goalCount} / ${yearlyGoal}`;
 
@@ -1431,6 +1446,16 @@ function renderTable() {
     } else {
       $("#welcome").textContent = session.user.email;
       $("#sign-out").style.display = "";
+      const thresholdControl = $("#hard-send-threshold");
+      thresholdControl.innerHTML = grades.map(grade =>
+        `<option value="${grade}">${grade}</option>`
+      ).join("");
+      thresholdControl.value = hardSendThreshold;
+      thresholdControl.addEventListener("change", event => {
+        hardSendThreshold = event.target.value;
+        localStorage.setItem(HARD_SEND_THRESHOLD_STORAGE_KEY, hardSendThreshold);
+        render();
+      });
     }
 
     await loadYearlyGoal();
